@@ -9,7 +9,7 @@ Catálogo de perfumes da DayFragrancias na stack **Vercel + Supabase**:
 
 ## Supabase
 
-1. Crie o projeto e rode as migrations (`supabase link --project-ref <ref>` e `supabase db push`, ou cole o SQL de `supabase/migrations` no SQL Editor).
+1. Crie o projeto e rode as migrations (`supabase link --project-ref <ref>` e `supabase db push`, ou cole no SQL Editor o SQL de cada arquivo de `supabase/migrations`, em ordem de nome).
 2. **Storage**: crie o bucket **público** `catalogo` (ou outro nome em `S3_BUCKET`). Em *Storage → Settings → S3 Connection*, ative o protocolo S3 e gere um par de chaves (Access key / Secret key).
 3. **Secrets das functions** (*Edge Functions → Secrets* ou `supabase secrets set`):
 
