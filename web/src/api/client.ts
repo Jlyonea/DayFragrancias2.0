@@ -26,6 +26,8 @@ export class ApiError extends Error {
 
 export const SESSION_EXPIRED_MESSAGE = 'Sessão expirada. Entre novamente.';
 const GENERIC_ERROR_MESSAGE = 'Não foi possível concluir. Tente novamente.';
+export const MISSING_CONFIG_MESSAGE =
+  'Site sem o endereço do servidor: configure VITE_FUNCTIONS_URL (https://<ref>.supabase.co/functions/v1) e publique novamente.';
 
 type UnauthorizedHandler = () => void;
 
@@ -41,8 +43,10 @@ export function setUnauthorizedHandler(handler: UnauthorizedHandler | null): voi
   unauthorizedHandler = handler ?? defaultUnauthorizedHandler;
 }
 
-function baseUrl(): string {
-  return (import.meta.env.VITE_FUNCTIONS_URL ?? '').replace(/\/+$/, '');
+/** Functions base URL; it must be absolute, otherwise the calls would hit the site itself and get its HTML page back. */
+export function functionsBaseUrl(value: string | undefined = import.meta.env.VITE_FUNCTIONS_URL): string | null {
+  const url = (value ?? '').trim().replace(/\/+$/, '');
+  return /^https?:\/\/[^/]+/i.test(url) ? url : null;
 }
 
 function isApiErrorBody(value: unknown): value is ApiErrorBody {
@@ -67,6 +71,12 @@ interface RequestOptions {
 }
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const baseUrl = functionsBaseUrl();
+  if (baseUrl === null) {
+	console.error('VITE_FUNCTIONS_URL is missing or is not an absolute URL; it is read at build time.');
+	throw new ApiError(MISSING_CONFIG_MESSAGE, 0);
+  }
+
   const headers = new Headers({ Accept: 'application/json' });
   const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
   if (anonKey) {
@@ -94,7 +104,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
   let response: Response;
   try {
-	response = await fetch(`${baseUrl()}${path}`, {
+	response = await fetch(`${baseUrl}${path}`, {
 	  method: options.method ?? 'GET',
 	  headers,
 	  body,
@@ -126,6 +136,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
 	const message = isApiErrorBody(payload) ? payload.error : GENERIC_ERROR_MESSAGE;
 	throw new ApiError(message, response.status, readWarnings(payload));
+  }
+
+  // Every endpoint answers a JSON object; anything else (e.g. an HTML page) means the URL points to the wrong place.
+  if (payload === null || typeof payload !== 'object') {
+	console.error(`Unexpected non-JSON response from ${baseUrl}${path}.`);
+	throw new ApiError(GENERIC_ERROR_MESSAGE, response.status);
   }
 
   return payload as T;
