@@ -851,22 +851,23 @@ body.theme-landing {
   pointer-events: none;
 }
 
+/* Fills the frame and fits the whole photo inside it (any size or proportion), keeping the frame padding as the margin. */
 .perfume-card-img {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  max-width: 100%;
-  max-height: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: inherit;
   object-fit: contain;
+  object-position: center;
   backface-visibility: hidden;
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
   will-change: transform, opacity;
 }
 
 .perfume-card-img-box {
-  position: absolute;
-  inset: 1.5rem;
-  width: calc(100% - 3rem);
-  height: calc(100% - 3rem);
   opacity: 0;
 }
 
@@ -1120,6 +1121,8 @@ body.perfume-modal-open {
 
 .perfume-gallery-main {
   display: grid;
+  /* minmax(0, 1fr): large photos shrink to the column instead of overflowing it. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   width: 100%;
   animation: perfume-float 4s ease-in-out infinite;
@@ -2727,12 +2730,6 @@ body.perfume-modal-open .gender-switch-float {
   .perfume-card-image {
     aspect-ratio: 1 / 1;
     padding: 0.85rem;
-  }
-
-  .perfume-card-img-box {
-    inset: 0.85rem;
-    width: calc(100% - 1.7rem);
-    height: calc(100% - 1.7rem);
   }
 
   .perfume-card-body {
