@@ -1,0 +1,11 @@
+project_id = "dayfragrancias"
+
+# The functions check their own seller token (see functions/_shared/auth.ts), so the Supabase JWT check is off.
+[functions.catalog]
+verify_jwt = false
+
+[functions.seller-auth]
+verify_jwt = false
+
+[functions.catalog-admin]
+verify_jwt = false

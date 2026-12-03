@@ -1,0 +1,80 @@
+/* Global rules that the MVC app had in other places (scoped layout CSS) or that only the SPA needs. */
+
+/* _Layout.cshtml.css (CSS isolation): applied only to the store logo. */
+a.navbar-brand[data-store-brand] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* Loading/error state of pages that read the catalog API. */
+.page-state {
+  margin: 2rem 0;
+  color: var(--sf-muted, #6b6b78);
+  text-align: center;
+}
+
+.page-state.is-error {
+  color: #d6455d;
+}
+
+/* 404 page. */
+.not-found {
+  max-width: 32rem;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.not-found-title {
+  font-weight: 800;
+}
+
+.not-found-text {
+  color: var(--sf-muted, #6b6b78);
+}
+
+/* Product combobox of the photo links (replaces the native <datalist>). */
+.product-combobox {
+  position: relative;
+}
+
+.product-combobox-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.2rem);
+  right: 0;
+  left: 0;
+  max-height: 14rem;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--sf-card-border, rgba(0, 0, 0, 0.12));
+  border-radius: 8px;
+  background: var(--sf-panel-bg, #ffffff);
+  box-shadow: var(--sf-card-shadow, 0 10px 30px rgba(0, 0, 0, 0.08));
+  color: var(--sf-text, #1d1d24);
+  list-style: none;
+}
+
+.product-combobox-option {
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.product-combobox-option.is-active,
+.product-combobox-option:hover {
+  background: var(--sf-chip-bg, rgba(0, 0, 0, 0.06));
+}
+
+.product-combobox-option[aria-selected='true'] {
+  font-weight: 700;
+}
+
+.product-combobox-empty {
+  padding: 0.35rem 0.5rem;
+  color: var(--sf-muted, #6b6b78);
+  font-size: 0.82rem;
+}

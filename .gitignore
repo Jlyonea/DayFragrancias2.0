@@ -1,0 +1,19 @@
+# Visual Studio
+.vs/
+
+# Node / Vite
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+
+# Supabase CLI
+supabase/.branches/
+supabase/.temp/
+supabase/functions/.env
+
+# OS
+Thumbs.db
+.DS_Store
