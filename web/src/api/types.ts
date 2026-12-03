@@ -1,6 +1,9 @@
 // Keep in sync with docs/api.md (API contract of the Supabase Edge Functions).
 
-export type Gender = 'Male' | 'Female';
+/** Unisex perfumes are listed in both the male and the female catalogs. */
+export type Gender = 'Male' | 'Female' | 'Unisex';
+/** Genders that have their own catalog page. */
+export type CatalogGender = Exclude<Gender, 'Unisex'>;
 export type PhotoSlot = 'Bottle' | 'Box';
 
 export interface PerfumeSize {

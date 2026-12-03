@@ -1,4 +1,4 @@
-import type { Gender, Perfume } from '../api/types';
+import type { CatalogGender, Gender, Perfume } from '../api/types';
 import { isAvailable } from './perfume';
 
 export const FEATURED_PER_GENDER = 2;
@@ -7,13 +7,13 @@ export const SELLER_CATALOG_SUBTITLE = 'Consulte preços, estoque e notas para i
 export type CatalogTheme = 'theme-male' | 'theme-female';
 
 export interface CatalogPageInfo {
-  gender: Gender;
+  gender: CatalogGender;
   title: string;
   subtitle: string;
   theme: CatalogTheme;
 }
 
-const STORE_PAGES: Readonly<Record<Gender, CatalogPageInfo>> = {
+const STORE_PAGES: Readonly<Record<CatalogGender, CatalogPageInfo>> = {
   Male: {
 	gender: 'Male',
 	title: 'Masculino',
@@ -28,20 +28,28 @@ const STORE_PAGES: Readonly<Record<Gender, CatalogPageInfo>> = {
   },
 };
 
-export function getStorePageInfo(gender: Gender): CatalogPageInfo {
+export function getStorePageInfo(gender: CatalogGender): CatalogPageInfo {
   return STORE_PAGES[gender];
 }
 
-export function getSellerPageInfo(gender: Gender): CatalogPageInfo {
+export function getSellerPageInfo(gender: CatalogGender): CatalogPageInfo {
   return { ...STORE_PAGES[gender], subtitle: SELLER_CATALOG_SUBTITLE };
 }
 
-export function getThemeForGender(gender: Gender): CatalogTheme {
-  return gender === 'Female' ? 'theme-female' : 'theme-male';
+/** Null for unisex perfumes: they keep the theme of the page they are shown on. */
+export function getThemeForGender(gender: Gender): CatalogTheme | null {
+  switch (gender) {
+    case 'Female':
+      return 'theme-female';
+    case 'Male':
+      return 'theme-male';
+    default:
+      return null;
+  }
 }
 
-export function getByGender(perfumes: readonly Perfume[], gender: Gender): Perfume[] {
-  return perfumes.filter((perfume) => perfume.gender === gender);
+export function getByGender(perfumes: readonly Perfume[], gender: CatalogGender): Perfume[] {
+  return perfumes.filter((perfume) => perfume.gender === gender || perfume.gender === 'Unisex');
 }
 
 /** Non-blank values, case-insensitive distinct (first spelling wins), sorted with the pt-BR collation. */
@@ -83,7 +91,7 @@ export function getFilterOptions(perfumes: readonly Perfume[]): CatalogFilterOpt
 }
 
 /** Home page highlights: featured first, then available ones. */
-export function getFeatured(perfumes: readonly Perfume[], gender: Gender, count = FEATURED_PER_GENDER): Perfume[] {
+export function getFeatured(perfumes: readonly Perfume[], gender: CatalogGender, count = FEATURED_PER_GENDER): Perfume[] {
   return getByGender(perfumes, gender)
 	.map((perfume, index) => ({ perfume, index }))
 	.sort(

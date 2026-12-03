@@ -222,7 +222,7 @@ function readPerfume(
 
   const gender = parseGender(row.get("Gênero", "Genero"));
   if (gender === null) {
-	addWarning(warnings, `${where} (${name}): "Gênero" deve ser Masculino ou Feminino.`);
+	addWarning(warnings, `${where} (${name}): "Gênero" deve ser Masculino, Feminino ou Unissex.`);
 	return null;
   }
 

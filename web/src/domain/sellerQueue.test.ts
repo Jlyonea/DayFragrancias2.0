@@ -24,6 +24,7 @@ describe('seller queue', () => {
 	expect(queueSubtitle(0)).toBe('Nenhum produto na fila');
 	expect(queueSubtitle(2)).toBe('2 produtos · segure e arraste para reordenar');
 	expect(queueFabLabel(0)).toBe('Fila de apresentação vazia');
-	expect(genderLabel({ theme: 'theme-female' })).toBe('Feminino');
+	expect(genderLabel({ gender: 'Female' })).toBe('Feminino');
+	expect(genderLabel({ gender: 'Unisex' })).toBe('Unissex');
   });
 });

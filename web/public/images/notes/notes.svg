@@ -322,6 +322,12 @@
 	</g>
   </symbol>
 
+  <symbol id="ui-gender-unisex" viewBox="0 0 24 24">
+	<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+	  <circle cx="10" cy="10" r="5"/><path d="M13.6 6.4L19 1M15 1h4v4M10 15v7M7 19h6"/>
+	</g>
+  </symbol>
+
   <symbol id="ui-family" viewBox="0 0 24 24">
 	<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 	  <path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/>

@@ -1,4 +1,4 @@
-import type { Perfume } from '../../api/types';
+import type { Gender, Perfume } from '../../api/types';
 import { getGenderLabel } from '../../domain/perfume';
 import {
   METER_LEVELS,
@@ -10,6 +10,12 @@ import {
   type ProfileOption,
 } from '../../domain/profile';
 import { SpriteIcon } from '../Icons';
+
+const GENDER_ICONS: Readonly<Record<Gender, string>> = {
+  Male: 'ui-gender-male',
+  Female: 'ui-gender-female',
+  Unisex: 'ui-gender-unisex',
+};
 
 function Meter({ level }: { level: number }) {
   if (level <= 0) {
@@ -43,7 +49,7 @@ function FactOptions({ options, values }: { options: readonly ProfileOption[]; v
 }
 
 export function PerfumeFacts({ perfume }: { perfume: Perfume }) {
-  const genderIcon = perfume.gender === 'Female' ? 'ui-gender-female' : 'ui-gender-male';
+  const genderIcon = GENDER_ICONS[perfume.gender];
 
   return (
 	<section className="perfume-facts" aria-label="Ficha do perfume">

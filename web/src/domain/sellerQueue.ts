@@ -1,5 +1,6 @@
-import type { Perfume } from '../api/types';
+import type { Gender, Perfume } from '../api/types';
 import { getThemeForGender, type CatalogTheme } from './catalog';
+import { getGenderLabel } from './perfume';
 
 export const QUEUE_STORAGE_KEY = 'dayfragrancias-seller-queue';
 
@@ -9,7 +10,9 @@ export interface QueueEntry {
   name: string;
   brand: string;
   image: string;
-  theme: CatalogTheme;
+  gender: Gender;
+  /** Null for unisex products: the page keeps its current theme. */
+  theme: CatalogTheme | null;
 }
 
 export function toQueueEntry(perfume: Perfume): QueueEntry {
@@ -18,6 +21,7 @@ export function toQueueEntry(perfume: Perfume): QueueEntry {
 	name: perfume.name,
 	brand: perfume.brand,
 	image: perfume.bottleImageUrl,
+	gender: perfume.gender,
 	theme: getThemeForGender(perfume.gender),
   };
 }
@@ -57,8 +61,8 @@ export function moveInQueue(queue: readonly string[], from: number, to: number):
   return next;
 }
 
-export function genderLabel(entry: Pick<QueueEntry, 'theme'>): string {
-  return entry.theme === 'theme-female' ? 'Feminino' : 'Masculino';
+export function genderLabel(entry: Pick<QueueEntry, 'gender'>): string {
+  return getGenderLabel(entry);
 }
 
 export function selectedCountLabel(count: number): string {

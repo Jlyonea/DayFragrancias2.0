@@ -1,6 +1,12 @@
-import type { Perfume, PerfumeSize } from '../api/types';
+import type { Gender, Perfume, PerfumeSize } from '../api/types';
 
 export const LOW_STOCK_THRESHOLD = 3;
+
+export const GENDER_LABELS: Readonly<Record<Gender, string>> = {
+  Male: 'Masculino',
+  Female: 'Feminino',
+  Unisex: 'Unissex',
+};
 
 export type StockState = 'sold-out' | 'low' | 'in-stock';
 
@@ -52,8 +58,8 @@ export function getDefaultSize(perfume: Perfume): PerfumeSize | undefined {
   return perfume.sizes.find(isSizeAvailable) ?? perfume.sizes[0];
 }
 
-export function getGenderLabel(perfume: Perfume): string {
-  return perfume.gender === 'Female' ? 'Feminino' : 'Masculino';
+export function getGenderLabel(perfume: Pick<Perfume, 'gender'>): string {
+  return GENDER_LABELS[perfume.gender];
 }
 
 export function getTotalStock(perfume: Perfume): number {

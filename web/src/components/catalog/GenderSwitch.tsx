@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { Gender } from '../../api/types';
+import type { CatalogGender } from '../../api/types';
 import { SpriteIcon } from '../Icons';
 
-const OPTIONS: readonly { gender: Gender; label: string; css: string; icon: string }[] = [
+const OPTIONS: readonly { gender: CatalogGender; label: string; css: string; icon: string }[] = [
   { gender: 'Male', label: 'Masculino', css: 'is-male', icon: 'ui-gender-male' },
   { gender: 'Female', label: 'Feminino', css: 'is-female', icon: 'ui-gender-female' },
 ];
 
 interface GenderSwitchProps {
-  current: Gender;
-  hrefFor: (gender: Gender) => string;
+  current: CatalogGender;
+  hrefFor: (gender: CatalogGender) => string;
 }
 
 /** Floating Masculino/Feminino switch: shown once the page title has scrolled out of view. */

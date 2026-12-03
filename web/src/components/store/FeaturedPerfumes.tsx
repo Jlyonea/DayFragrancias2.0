@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { Gender, Perfume } from '../../api/types';
+import type { CatalogGender, Perfume } from '../../api/types';
 import { getFeatured } from '../../domain/catalog';
 import { formatPrice } from '../../domain/format';
 import { getPrice, hasMultiplePrices, isAvailable, isSizeAvailable } from '../../domain/perfume';
@@ -8,7 +8,7 @@ import { AddToCartButton } from '../perfume/AddToCartButton';
 
 interface FeaturedGroup {
   label: string;
-  gender: Gender;
+  gender: CatalogGender;
   cssClass: string;
 }
 

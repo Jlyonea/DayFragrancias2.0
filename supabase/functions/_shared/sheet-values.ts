@@ -33,6 +33,10 @@ export function parseGender(value: string | null | undefined): Gender | null {
 	case "female":
 	case "mulher":
 	  return "Female";
+	case "unissex":
+	case "unisex":
+	case "u":
+	  return "Unisex";
 	default:
 	  return null;
   }

@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react';
-import type { Gender, Perfume } from '../../api/types';
+import type { CatalogGender, Perfume } from '../../api/types';
 import { CatalogToolbar } from '../../components/catalog/CatalogToolbar';
 import { GenderSwitch } from '../../components/catalog/GenderSwitch';
 import { PerfumeCardFrame, PerfumeCardPrice } from '../../components/catalog/PerfumeCardFrame';
@@ -35,7 +35,7 @@ function SellerCardStock({ perfume }: { perfume: Perfume }) {
   );
 }
 
-function SellerCatalog({ gender, all, theme }: { gender: Gender; all: readonly Perfume[]; theme: CatalogTheme }) {
+function SellerCatalog({ gender, all, theme }: { gender: CatalogGender; all: readonly Perfume[]; theme: CatalogTheme }) {
   const perfumes = useMemo(() => getByGender(all, gender), [all, gender]);
   const filters = useCatalogFilters();
   const grid = useCatalogGrid(perfumes, filters.state);
@@ -120,7 +120,7 @@ function SellerCatalog({ gender, all, theme }: { gender: Gender; all: readonly P
 }
 
 /** Port of Seller/Catalog.cshtml + catalog.js + seller-queue.js. */
-export function SellerCatalogPage({ gender }: { gender: Gender }) {
+export function SellerCatalogPage({ gender }: { gender: CatalogGender }) {
   const info = getSellerPageInfo(gender);
   const catalog = useCatalog();
 

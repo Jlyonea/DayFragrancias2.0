@@ -62,7 +62,9 @@ Deno.test("parseYesNo and parseGender", () => {
   assert.equal(parseGender(" homem "), "Male");
   assert.equal(parseGender("F"), "Female");
   assert.equal(parseGender("Feminino"), "Female");
-  assert.equal(parseGender("Unissex"), null);
+  assert.equal(parseGender("Unissex"), "Unisex");
+  assert.equal(parseGender("unisex"), "Unisex");
+  assert.equal(parseGender("Outro"), null);
   assert.equal(parseGender(""), null);
 });
 

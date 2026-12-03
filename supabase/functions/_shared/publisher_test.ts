@@ -104,6 +104,11 @@ Deno.test("compareCatalogs describes every changed field", () => {
   ]);
 });
 
+Deno.test("compareCatalogs labels the unisex gender", () => {
+  const [change] = compareCatalogs([perfumeRecord({ gender: "Female" })], [perfumeRecord({ gender: "Unisex" })]);
+  assert.deepEqual(change.details, ["Gênero: Feminino → Unissex"]);
+});
+
 Deno.test("compareCatalogs ignores surrounding spaces and reports nothing for equal perfumes", () => {
   const old = perfumeRecord({ topNotes: ["Bergamota "], brand: "Marca" });
   const next = perfumeRecord({ topNotes: [" Bergamota"], brand: " Marca " });

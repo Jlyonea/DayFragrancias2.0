@@ -155,7 +155,14 @@ function display(value: string | null | undefined): string {
 }
 
 function genderLabel(gender: Gender): string {
-  return gender === "Female" ? "Feminino" : "Masculino";
+  switch (gender) {
+    case "Female":
+      return "Feminino";
+    case "Unisex":
+      return "Unissex";
+    default:
+      return "Masculino";
+  }
 }
 
 /** pt-BR currency like .NET "C" ("R$ 1.299,90", with a non-breaking space). */

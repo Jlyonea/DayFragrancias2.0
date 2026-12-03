@@ -1,6 +1,7 @@
 /** Shapes shared by the functions (port of CatalogRecords.cs and the API types in docs/api.md). */
 
-export type Gender = "Male" | "Female";
+/** Unisex perfumes are listed in both the male and the female catalogs. */
+export type Gender = "Male" | "Female" | "Unisex";
 export type PhotoSlot = "Bottle" | "Box";
 
 export interface SizeRecord {

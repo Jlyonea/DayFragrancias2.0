@@ -66,6 +66,7 @@ export function PerfumeCardFrame({
 		  ) : isLowStock(perfume) ? (
 			<span className="perfume-stock-badge is-low">Últimas unidades</span>
 		  ) : null}
+		  {perfume.gender === 'Unisex' && <span className="perfume-gender-badge">Unissex</span>}
 		  {imageExtra}
 		</span>
 		<span className="perfume-card-body">

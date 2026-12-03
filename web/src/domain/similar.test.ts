@@ -43,4 +43,12 @@ describe('similar perfumes', () => {
 	expect(getSimilar(base, all, SELLER_SIMILAR_COUNT)).toHaveLength(3);
 	expect(STORE_SIMILAR_COUNT).toBe(4);
   });
+
+  it('matches unisex perfumes with any gender', () => {
+	const unisex = makePerfume({ id: 8, name: 'Unissex', gender: 'Unisex', brand: 'Dior', olfactoryFamily: 'Amadeirado' });
+	const female = makePerfume({ id: 9, name: 'Feminino', gender: 'Female', brand: 'Dior', olfactoryFamily: 'Amadeirado' });
+
+	expect(getSimilar(base, [base, unisex, female], 10).map((perfume) => perfume.id)).toEqual([8]);
+	expect(getSimilar(unisex, [base, unisex, female], 10).map((perfume) => perfume.id)).toEqual([9, 1]);
+  });
 });

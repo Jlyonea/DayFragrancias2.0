@@ -11,7 +11,8 @@ token → `401 { "error": "Sessão expirada. Entre novamente." }`; the SPA then 
 ## Types
 
 ```ts
-type Gender = "Male" | "Female";
+/** Unisex perfumes are listed in both the male and the female catalogs. */
+type Gender = "Male" | "Female" | "Unisex";
 type PhotoSlot = "Bottle" | "Box";
 
 interface PerfumeSize { label: string; price: number; stock: number }

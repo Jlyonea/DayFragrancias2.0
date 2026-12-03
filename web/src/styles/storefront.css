@@ -2708,6 +2708,23 @@ body.perfume-modal-open .gender-switch-float {
   background: #4b4b55;
 }
 
+/* Unisex products appear in both catalogs; bottom corner so it never collides with the stock badge. */
+.perfume-gender-badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: linear-gradient(90deg, #3d5bd6, #c2448f);
+  pointer-events: none;
+}
+
 /* Phones: two products per row with compact card content. */
 @media (max-width: 575.98px) {
   .catalog-grid {

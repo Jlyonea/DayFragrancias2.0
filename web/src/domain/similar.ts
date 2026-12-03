@@ -9,6 +9,10 @@ const NOTE_MATCH_WEIGHT = 1;
 const BRAND_MATCH_WEIGHT = 1;
 const FAMILY_SEPARATORS = /[/,-]/;
 
+function isGenderCompatible(a: Perfume, b: Perfume): boolean {
+  return a.gender === b.gender || a.gender === 'Unisex' || b.gender === 'Unisex';
+}
+
 function toKeySet(values: readonly string[]): Set<string> {
   return new Set(values.map((value) => value.trim().toLowerCase()).filter((value) => value !== ''));
 }
@@ -40,10 +44,10 @@ export function getSimilarityScore(perfume: Perfume, candidate: Perfume): number
   );
 }
 
-/** Same-gender perfumes sharing family tokens, notes or brand; available ones first, then by score and name. */
+/** Perfumes of a compatible gender (same, or either one unisex) sharing family tokens, notes or brand; available ones first, then by score and name. */
 export function getSimilar(perfume: Perfume, all: readonly Perfume[], count: number): Perfume[] {
   return all
-	.filter((candidate) => candidate.id !== perfume.id && candidate.gender === perfume.gender)
+	.filter((candidate) => candidate.id !== perfume.id && isGenderCompatible(perfume, candidate))
 	.map((candidate) => ({ candidate, score: getSimilarityScore(perfume, candidate) }))
 	.filter((match) => match.score > 0)
 	.sort(

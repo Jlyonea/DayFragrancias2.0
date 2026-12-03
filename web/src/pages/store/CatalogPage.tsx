@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Gender, Perfume } from '../../api/types';
+import type { CatalogGender, Perfume } from '../../api/types';
 import { CatalogToolbar } from '../../components/catalog/CatalogToolbar';
 import { GenderSwitch } from '../../components/catalog/GenderSwitch';
 import { PerfumeCardFrame, PerfumeCardPrice } from '../../components/catalog/PerfumeCardFrame';
@@ -52,7 +52,7 @@ function CardActions({ perfume, onChooseSize }: { perfume: Perfume; onChooseSize
   );
 }
 
-function StoreCatalog({ gender, all }: { gender: Gender; all: readonly Perfume[] }) {
+function StoreCatalog({ gender, all }: { gender: CatalogGender; all: readonly Perfume[] }) {
   const perfumes = useMemo(() => getByGender(all, gender), [all, gender]);
   const filters = useCatalogFilters();
   const grid = useCatalogGrid(perfumes, filters.state);
@@ -118,7 +118,7 @@ function StoreCatalog({ gender, all }: { gender: Gender; all: readonly Perfume[]
 }
 
 /** Port of Catalog/Index.cshtml + catalog.js (store collections). */
-export function CatalogPage({ gender }: { gender: Gender }) {
+export function CatalogPage({ gender }: { gender: CatalogGender }) {
   const info = getStorePageInfo(gender);
   const catalog = useCatalog();
 
