@@ -285,6 +285,295 @@
 	<path d="M14 22c3-4 8-5 12-3M22 13c4-2 9-1 11 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
   </symbol>
 
+  <symbol id="note-plum" viewBox="0 0 48 48">
+    <path d="M24 13c0-4 1-7 4-9" fill="none" stroke="#6b4f2a" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M27 8c4-3 9-3 12 1-4 3-9 3-12-1z" fill="#5f9e3a"/>
+    <ellipse cx="24" cy="29" rx="15" ry="15.5" fill="currentColor"/>
+    <path d="M24 14c-4 6-5 19 0 30" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" opacity=".2"/>
+    <g fill="#d6455d" opacity=".3"><circle cx="31" cy="34" r="1.4"/><circle cx="34" cy="28" r="1.1"/><circle cx="29" cy="39" r="1.1"/><circle cx="35" cy="36" r="1"/></g>
+    <ellipse cx="16" cy="25" rx="3" ry="5.5" fill="#fff" opacity=".4" transform="rotate(15 16 25)"/>
+  </symbol>
+
+  <symbol id="note-passionfruit" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="currentColor"/>
+    <circle cx="24" cy="24" r="16.5" fill="#fff" opacity=".85"/>
+    <circle cx="24" cy="24" r="14.5" fill="#f2c230"/>
+    <g fill="#3a2a1a">
+      <ellipse cx="18" cy="17" rx="1.6" ry="2.2" transform="rotate(-30 18 17)"/><ellipse cx="25" cy="15" rx="1.6" ry="2.2"/>
+      <ellipse cx="31" cy="19" rx="1.6" ry="2.2" transform="rotate(40 31 19)"/><ellipse cx="15" cy="25" rx="1.6" ry="2.2" transform="rotate(-70 15 25)"/>
+      <ellipse cx="22" cy="23" rx="1.6" ry="2.2" transform="rotate(20 22 23)"/><ellipse cx="29" cy="26" rx="1.6" ry="2.2" transform="rotate(-20 29 26)"/>
+      <ellipse cx="33" cy="30" rx="1.6" ry="2.2" transform="rotate(60 33 30)"/><ellipse cx="19" cy="31" rx="1.6" ry="2.2" transform="rotate(30 19 31)"/>
+      <ellipse cx="26" cy="33" rx="1.6" ry="2.2" transform="rotate(-40 26 33)"/>
+    </g>
+    <g fill="#fff" opacity=".55"><circle cx="17.5" cy="16.3" r=".6"/><circle cx="24.5" cy="14.2" r=".6"/><circle cx="21.5" cy="22.2" r=".6"/><circle cx="28.5" cy="25.2" r=".6"/></g>
+  </symbol>
+
+  <symbol id="note-pineapple" viewBox="0 0 48 48">
+    <g fill="#4f9a3c">
+      <path d="M24 20c-2-6-2-12 0-17 2 5 2 11 0 17z"/>
+      <path d="M23 20c-4-3-7-8-8-13 4 2 7 6 8 13z"/>
+      <path d="M25 20c4-3 7-8 8-13-4 2-7 6-8 13z"/>
+      <path d="M22 21c-5-1-9-4-11-8 5 0 9 3 11 8z"/>
+      <path d="M26 21c5-1 9-4 11-8-5 0-9 3-11 8z"/>
+    </g>
+    <ellipse cx="24" cy="33" rx="11" ry="13" fill="currentColor"/>
+    <g fill="#8b5a1c" opacity=".5">
+      <path d="M20.5 22.5l2 2-2 2-2-2zM27.5 22.5l2 2-2 2-2-2z"/>
+      <path d="M17 27.5l2 2-2 2-2-2zM24 27.5l2 2-2 2-2-2zM31 27.5l2 2-2 2-2-2z"/>
+      <path d="M20.5 32.5l2 2-2 2-2-2zM27.5 32.5l2 2-2 2-2-2zM14 32.5l2 2-2 2-2-2zM34 32.5l2 2-2 2-2-2z"/>
+      <path d="M17 37.5l2 2-2 2-2-2zM24 37.5l2 2-2 2-2-2zM31 37.5l2 2-2 2-2-2z"/>
+      <path d="M20.5 42l1.6 1.6-1.6 1.6-1.6-1.6zM27.5 42l1.6 1.6-1.6 1.6-1.6-1.6z"/>
+    </g>
+    <ellipse cx="18" cy="31" rx="2" ry="5" fill="#fff" opacity=".3"/>
+  </symbol>
+
+  <symbol id="note-mango" viewBox="0 0 48 48">
+    <path d="M28 9c1-3 3-5 6-6" fill="none" stroke="#6b4f2a" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M31 6c4-3 10-2 12 2-4 3-9 2-12-2z" fill="#5f9e3a"/>
+    <path d="M28 9c9 2 14 12 12 22-2 9-10 15-19 14-8-1-13-8-12-16 1-7 6-10 10-12 4-2 6-5 9-8z" fill="currentColor"/>
+    <path d="M28 9c9 2 14 12 12 22-1 4-3 7-6 9 2-9-1-21-6-31z" fill="#e85d3a" opacity=".35"/>
+    <path d="M12 30c-1 5 2 10 7 12" fill="none" stroke="#7fae3a" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    <ellipse cx="17" cy="25" rx="2.4" ry="4.5" fill="#fff" opacity=".35" transform="rotate(30 17 25)"/>
+  </symbol>
+
+  <symbol id="note-coconut" viewBox="0 0 48 48">
+    <circle cx="24" cy="26" r="18" fill="currentColor"/>
+    <circle cx="24" cy="26" r="14.5" fill="#fffaf0"/>
+    <circle cx="24" cy="26" r="10" fill="#f1e6d0"/>
+    <g fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" opacity=".22">
+      <path d="M9 20l2.5 1M8 28l3 0M11 36l2.5-1.5M18 42l1-2.5M30 42l-1-2.5M38 35l-2.5-1.5M40 27h-3M38 18l-2.5 1.5M31 10l-1 2.5M17 10l1 2.5"/>
+    </g>
+    <path d="M16 21c2-4 6-6 10-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+
+  <symbol id="note-coffee" viewBox="0 0 48 48">
+    <g transform="rotate(35 35 14)" opacity=".75">
+      <ellipse cx="35" cy="14" rx="7" ry="10" fill="currentColor"/>
+      <path d="M35 5c-3 3 3 6 0 9s3 6 0 9" fill="none" stroke="#f3e3c8" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g transform="rotate(-30 20 28)">
+      <ellipse cx="20" cy="28" rx="11" ry="15.5" fill="currentColor"/>
+      <path d="M20 13.5c-4.5 4.5 4.5 9.5 0 14.5s4.5 10 0 14.5" fill="none" stroke="#f3e3c8" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="14" cy="23" rx="2.2" ry="5.5" fill="#fff" opacity=".22"/>
+    </g>
+  </symbol>
+
+  <symbol id="note-cocoa" viewBox="0 0 48 48">
+    <path d="M24 7V3" stroke="#6b4f2a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 6c9 6 13 14 13 21s-5 15-13 19c-8-4-13-12-13-19S15 12 24 6z" fill="currentColor"/>
+    <g fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" opacity=".25">
+      <path d="M24 8v37M18.5 11c-3 6-3 22 1 31M29.5 11c3 6 3 22-1 31"/>
+    </g>
+    <path d="M15 22c0-4 2-8 5-11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+  </symbol>
+
+  <symbol id="note-honey" viewBox="0 0 48 48">
+    <g fill="currentColor">
+      <path d="M16.5 6l6.9 4v8l-6.9 4-6.9-4v-8z"/>
+      <path d="M30.4 6l6.9 4v8l-6.9 4-6.9-4v-8z"/>
+      <path d="M23.5 18l6.9 4v8l-6.9 4-6.9-4v-8z"/>
+      <path d="M21 33h5c0 3 1.5 4.5 1.5 7a4 4 0 0 1-8 0c0-2.5 1.5-4 1.5-7z"/>
+    </g>
+    <g fill="#fff" opacity=".35">
+      <path d="M16.5 9.5l3.9 2.25v4.5L16.5 18.5l-3.9-2.25v-4.5z"/>
+      <path d="M30.4 9.5l3.9 2.25v4.5L30.4 18.5l-3.9-2.25v-4.5z"/>
+      <path d="M23.5 21.5l3.9 2.25v4.5L23.5 30.5l-3.9-2.25v-4.5z"/>
+    </g>
+    <ellipse cx="21.7" cy="39.5" rx="1" ry="1.8" fill="#fff" opacity=".5"/>
+  </symbol>
+
+  <symbol id="note-candy" viewBox="0 0 48 48">
+    <g fill="currentColor" opacity=".7">
+      <path d="M15 24L4 14l2.5 10L4 34z"/>
+      <path d="M33 24l11-10-2.5 10 2.5 10z"/>
+    </g>
+    <ellipse cx="24" cy="24" rx="11" ry="9" fill="currentColor"/>
+    <path d="M18 16.5c-2 5-2 10 0 15M24 15v18M30 16.5c2 5 2 10 0 15" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+    <g fill="currentColor" opacity=".55"><circle cx="35" cy="8" r="2"/><circle cx="40" cy="5" r="1.2"/><circle cx="30" cy="5" r="1.2"/><circle cx="14" cy="41" r="1.6"/><circle cx="9" cy="43" r="1"/></g>
+  </symbol>
+
+  <symbol id="note-smores" viewBox="0 0 48 48">
+    <rect x="7" y="31" width="34" height="9" rx="2" fill="#c98f4e"/>
+    <rect x="9" y="27" width="30" height="5" rx="1.5" fill="#5a3522"/>
+    <path d="M8 18h32c1 4 0 8-2 9-2 3-4 0-6 2-2-2-4 1-6-1-2 2-4-1-6 1-2-2-4 1-6-1-3 0-6-4-6-10z" fill="currentColor"/>
+    <rect x="7" y="9" width="34" height="9" rx="2" fill="#d9a05c"/>
+    <g fill="#8b5a2b" opacity=".55">
+      <circle cx="14" cy="13.5" r="1"/><circle cx="21" cy="13.5" r="1"/><circle cx="28" cy="13.5" r="1"/><circle cx="35" cy="13.5" r="1"/>
+      <circle cx="14" cy="35.5" r="1"/><circle cx="21" cy="35.5" r="1"/><circle cx="28" cy="35.5" r="1"/><circle cx="35" cy="35.5" r="1"/>
+    </g>
+    <path d="M12 21c3 1 6 1 9 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  </symbol>
+
+  <symbol id="note-dessert" viewBox="0 0 48 48">
+    <path d="M12 27h24l-4 17H16z" fill="#c98f4e"/>
+    <path d="M18 27l1.5 17M24 27v17M30 27l-1.5 17" fill="none" stroke="#fff" stroke-width="1.4" opacity=".4"/>
+    <path d="M10 27c-2-5 2-9 6-8 0-5 5-8 9-6 3-4 10-2 10 3 4 0 6 5 3 9-3 3-25 4-28 2z" fill="currentColor"/>
+    <path d="M15 22c2-2 5-2 7-1M24 16c2-1 5-1 6 1" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+    <path d="M25 8c1-2 3-3 5-4" fill="none" stroke="#5b7a2f" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="25" cy="10.5" r="3.5" fill="#c8102e"/>
+    <circle cx="24" cy="9.5" r="1" fill="#fff" opacity=".6"/>
+  </symbol>
+
+  <symbol id="note-butter" viewBox="0 0 48 48">
+    <ellipse cx="24" cy="38" rx="21" ry="6" fill="#fff" opacity=".8"/>
+    <ellipse cx="24" cy="38" rx="21" ry="6" fill="none" stroke="#000" stroke-width="1" opacity=".12"/>
+    <path d="M7 23h25v14H7z" fill="currentColor"/>
+    <path d="M7 23l9-9h25l-9 9z" fill="currentColor"/>
+    <path d="M7 23l9-9h25l-9 9z" fill="#fff" opacity=".45"/>
+    <path d="M32 23l9-9v14l-9 9z" fill="currentColor"/>
+    <path d="M32 23l9-9v14l-9 9z" fill="#000" opacity=".12"/>
+    <path d="M11 27h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+  </symbol>
+
+  <symbol id="note-cashmere" viewBox="0 0 48 48">
+    <circle cx="22" cy="24" r="16" fill="currentColor"/>
+    <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5">
+      <path d="M9 16c8 2 15 10 19 22"/>
+      <path d="M8 24c9 1 16 6 20 14"/>
+      <path d="M15 10c7 5 13 15 15 27"/>
+      <path d="M29 10.5c-6 8-14 14-21 18.5"/>
+      <path d="M36 18c-8 6-17 12-26 14"/>
+    </g>
+    <path d="M36 32c4 2 6 6 4 10s-6 3-6 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="note-dew" viewBox="0 0 48 48">
+    <path d="M6 42C6 22 18 8 42 8c0 22-14 34-36 34z" fill="#6fae5a"/>
+    <path d="M6 42L34 16M16 33l-1-8M24 26l-1-8M16 33l9 0M24 26l9 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <path d="M28 15c-3 5-6 8-6 11a6 6 0 0 0 12 0c0-3-3-6-6-11z" fill="currentColor"/>
+    <ellipse cx="26" cy="25" rx="1.3" ry="2.4" fill="#fff" opacity=".7"/>
+    <path d="M15 31c-1.5 2.5-3 4-3 5.5a3 3 0 0 0 6 0c0-1.5-1.5-3-3-5.5z" fill="currentColor" opacity=".85"/>
+  </symbol>
+
+  <symbol id="note-frankincense" viewBox="0 0 48 48">
+    <g fill="none" stroke="#9a948e" stroke-width="2.2" stroke-linecap="round" opacity=".7">
+      <path d="M22 24c-4-4 4-6 0-10s4-6 0-10"/>
+      <path d="M30 22c-3-3 3-5 0-8s3-5 0-8" opacity=".7"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M15 45c-6 0-9-5-6-10 2-3 8-4 11-1 3 4 1 11-5 11z"/>
+      <path d="M33 45c-5 0-8-4-6-8 2-3 7-4 10-1 3 3 1 9-4 9z"/>
+      <path d="M24 37c-5 0-7-5-4-9 2-3 7-3 9 0 2 4 0 9-5 9z"/>
+      <path d="M38 34c-3 0-5-3-3-6 1-2 5-2 6 0 1 3 0 6-3 6z"/>
+    </g>
+    <g fill="#fff" opacity=".5">
+      <ellipse cx="12" cy="37" rx="1.3" ry="2.2" transform="rotate(30 12 37)"/>
+      <ellipse cx="30" cy="39" rx="1.2" ry="2" transform="rotate(30 30 39)"/>
+      <ellipse cx="21.5" cy="30.5" rx="1.2" ry="2" transform="rotate(30 21.5 30.5)"/>
+    </g>
+  </symbol>
+
+  <symbol id="note-saffron" viewBox="0 0 48 48">
+    <path d="M24 44V30" stroke="#4f8a3c" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 40c-3-4-7-5-10-4 3 3 6 4 10 4z" fill="#5f9e3a"/>
+    <g fill="#a68bd6">
+      <path d="M24 32c-4-5-4-13 0-20 4 7 4 15 0 20z" opacity=".7"/>
+      <path d="M24 32c-7-2-11-9-10-18 5 2 9 8 10 18z"/>
+      <path d="M24 32c7-2 11-9 10-18-5 2-9 8-10 18z"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M24 26c-1-6-4-10-8-14"/>
+      <path d="M24 26c0-7 0-12 1-18"/>
+      <path d="M24 26c2-6 5-9 9-12"/>
+      <path d="M31 45l7-3M36 46l6-4" opacity=".8"/>
+    </g>
+  </symbol>
+
+  <symbol id="note-gardenia" viewBox="0 0 48 48">
+    <g fill="currentColor">
+      <ellipse cx="24" cy="12" rx="7.5" ry="10"/>
+      <ellipse cx="24" cy="12" rx="7.5" ry="10" transform="rotate(60 24 24)"/>
+      <ellipse cx="24" cy="12" rx="7.5" ry="10" transform="rotate(120 24 24)"/>
+      <ellipse cx="24" cy="12" rx="7.5" ry="10" transform="rotate(180 24 24)"/>
+      <ellipse cx="24" cy="12" rx="7.5" ry="10" transform="rotate(240 24 24)"/>
+      <ellipse cx="24" cy="12" rx="7.5" ry="10" transform="rotate(300 24 24)"/>
+    </g>
+    <g fill="#fff" opacity=".55">
+      <ellipse cx="24" cy="16" rx="5" ry="7" transform="rotate(30 24 24)"/>
+      <ellipse cx="24" cy="16" rx="5" ry="7" transform="rotate(102 24 24)"/>
+      <ellipse cx="24" cy="16" rx="5" ry="7" transform="rotate(174 24 24)"/>
+      <ellipse cx="24" cy="16" rx="5" ry="7" transform="rotate(246 24 24)"/>
+      <ellipse cx="24" cy="16" rx="5" ry="7" transform="rotate(318 24 24)"/>
+    </g>
+    <path d="M24 20c3 0 5 2 4.5 4.5S24 28 22 26.5s-1-4 1.5-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="note-orchid" viewBox="0 0 48 48">
+    <g fill="currentColor">
+      <path d="M24 22C20 16 20 8 24 3c4 5 4 13 0 19z"/>
+      <path d="M22 26c-6 3-13 4-17 12 7 1 13-3 17-12z"/>
+      <path d="M26 26c6 3 13 4 17 12-7 1-13-3-17-12z"/>
+      <path d="M23 23C17 15 9 13 4 16c3 7 11 10 19 7z"/>
+      <path d="M25 23c6-8 14-10 19-7-3 7-11 10-19 7z"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5">
+      <path d="M24 20V7M21 22c-4-3-9-5-14-5M27 22c4-3 9-5 14-5"/>
+    </g>
+    <path d="M24 24c-5 2-7 8-4 13 2 3 6 3 8 0 3-5 1-11-4-13z" fill="#8e2c6b"/>
+    <g fill="#fff" opacity=".55"><circle cx="22" cy="30" r=".9"/><circle cx="26" cy="30" r=".9"/><circle cx="24" cy="33" r=".9"/></g>
+    <ellipse cx="24" cy="23.5" rx="2.4" ry="2.8" fill="#fff"/>
+    <circle cx="24" cy="23" r="1" fill="#f4c542"/>
+  </symbol>
+
+  <symbol id="note-passionflower" viewBox="0 0 48 48">
+    <g fill="currentColor" opacity=".45">
+      <ellipse cx="24" cy="9" rx="4.5" ry="8"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(36 24 24)"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(72 24 24)"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(108 24 24)"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(144 24 24)"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(180 24 24)"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(216 24 24)"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(252 24 24)"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(288 24 24)"/>
+      <ellipse cx="24" cy="9" rx="4.5" ry="8" transform="rotate(324 24 24)"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+      <path d="M24 17V8"/><path d="M24 17V8" transform="rotate(20 24 24)"/><path d="M24 17V8" transform="rotate(40 24 24)"/>
+      <path d="M24 17V8" transform="rotate(60 24 24)"/><path d="M24 17V8" transform="rotate(80 24 24)"/><path d="M24 17V8" transform="rotate(100 24 24)"/>
+      <path d="M24 17V8" transform="rotate(120 24 24)"/><path d="M24 17V8" transform="rotate(140 24 24)"/><path d="M24 17V8" transform="rotate(160 24 24)"/>
+      <path d="M24 17V8" transform="rotate(180 24 24)"/><path d="M24 17V8" transform="rotate(200 24 24)"/><path d="M24 17V8" transform="rotate(220 24 24)"/>
+      <path d="M24 17V8" transform="rotate(240 24 24)"/><path d="M24 17V8" transform="rotate(260 24 24)"/><path d="M24 17V8" transform="rotate(280 24 24)"/>
+      <path d="M24 17V8" transform="rotate(300 24 24)"/><path d="M24 17V8" transform="rotate(320 24 24)"/><path d="M24 17V8" transform="rotate(340 24 24)"/>
+    </g>
+    <circle cx="24" cy="24" r="7" fill="#fff"/>
+    <circle cx="24" cy="24" r="4.5" fill="#8fbf4a"/>
+    <g fill="#e7b73c">
+      <ellipse cx="24" cy="19.5" rx="1.3" ry="2"/>
+      <ellipse cx="24" cy="19.5" rx="1.3" ry="2" transform="rotate(72 24 24)"/>
+      <ellipse cx="24" cy="19.5" rx="1.3" ry="2" transform="rotate(144 24 24)"/>
+      <ellipse cx="24" cy="19.5" rx="1.3" ry="2" transform="rotate(216 24 24)"/>
+      <ellipse cx="24" cy="19.5" rx="1.3" ry="2" transform="rotate(288 24 24)"/>
+    </g>
+  </symbol>
+
+  <symbol id="note-heliotrope" viewBox="0 0 48 48">
+    <g fill="#5f9e3a">
+      <path d="M24 34c-6 1-12 5-15 11 7 0 12-4 15-11z"/>
+      <path d="M24 34c6 1 12 5 15 11-7 0-12-4-15-11z"/>
+    </g>
+    <path d="M24 34v12" stroke="#4f8a3c" stroke-width="2.2" stroke-linecap="round"/>
+    <g fill="currentColor" stroke="#fff" stroke-width=".5" stroke-opacity=".6">
+      <circle cx="16" cy="10.7" r="2.2"/><circle cx="18.2" cy="12.3" r="2.2"/><circle cx="17.4" cy="14.9" r="2.2"/><circle cx="14.6" cy="14.9" r="2.2"/><circle cx="13.8" cy="12.3" r="2.2"/>
+      <circle cx="24" cy="7.7" r="2.2"/><circle cx="26.2" cy="9.3" r="2.2"/><circle cx="25.4" cy="11.9" r="2.2"/><circle cx="22.6" cy="11.9" r="2.2"/><circle cx="21.8" cy="9.3" r="2.2"/>
+      <circle cx="32" cy="10.7" r="2.2"/><circle cx="34.2" cy="12.3" r="2.2"/><circle cx="33.4" cy="14.9" r="2.2"/><circle cx="30.6" cy="14.9" r="2.2"/><circle cx="29.8" cy="12.3" r="2.2"/>
+      <circle cx="11" cy="17.7" r="2.2"/><circle cx="13.2" cy="19.3" r="2.2"/><circle cx="12.4" cy="21.9" r="2.2"/><circle cx="9.6" cy="21.9" r="2.2"/><circle cx="8.8" cy="19.3" r="2.2"/>
+      <circle cx="19.5" cy="15.7" r="2.2"/><circle cx="21.7" cy="17.3" r="2.2"/><circle cx="20.9" cy="19.9" r="2.2"/><circle cx="18.1" cy="19.9" r="2.2"/><circle cx="17.3" cy="17.3" r="2.2"/>
+      <circle cx="28.5" cy="15.7" r="2.2"/><circle cx="30.7" cy="17.3" r="2.2"/><circle cx="29.9" cy="19.9" r="2.2"/><circle cx="27.1" cy="19.9" r="2.2"/><circle cx="26.3" cy="17.3" r="2.2"/>
+      <circle cx="37" cy="17.7" r="2.2"/><circle cx="39.2" cy="19.3" r="2.2"/><circle cx="38.4" cy="21.9" r="2.2"/><circle cx="35.6" cy="21.9" r="2.2"/><circle cx="34.8" cy="19.3" r="2.2"/>
+      <circle cx="15" cy="24.2" r="2.2"/><circle cx="17.2" cy="25.8" r="2.2"/><circle cx="16.4" cy="28.4" r="2.2"/><circle cx="13.6" cy="28.4" r="2.2"/><circle cx="12.8" cy="25.8" r="2.2"/>
+      <circle cx="24" cy="22.7" r="2.2"/><circle cx="26.2" cy="24.3" r="2.2"/><circle cx="25.4" cy="26.9" r="2.2"/><circle cx="22.6" cy="26.9" r="2.2"/><circle cx="21.8" cy="24.3" r="2.2"/>
+      <circle cx="33" cy="24.2" r="2.2"/><circle cx="35.2" cy="25.8" r="2.2"/><circle cx="34.4" cy="28.4" r="2.2"/><circle cx="31.6" cy="28.4" r="2.2"/><circle cx="30.8" cy="25.8" r="2.2"/>
+      <circle cx="19.5" cy="29.7" r="2.2"/><circle cx="21.7" cy="31.3" r="2.2"/><circle cx="20.9" cy="33.9" r="2.2"/><circle cx="18.1" cy="33.9" r="2.2"/><circle cx="17.3" cy="31.3" r="2.2"/>
+      <circle cx="28.5" cy="29.7" r="2.2"/><circle cx="30.7" cy="31.3" r="2.2"/><circle cx="29.9" cy="33.9" r="2.2"/><circle cx="27.1" cy="33.9" r="2.2"/><circle cx="26.3" cy="31.3" r="2.2"/>
+    </g>
+    <g fill="#f6e7a6">
+      <circle cx="16" cy="13" r="1"/><circle cx="24" cy="10" r="1"/><circle cx="32" cy="13" r="1"/><circle cx="11" cy="20" r="1"/>
+      <circle cx="19.5" cy="18" r="1"/><circle cx="28.5" cy="18" r="1"/><circle cx="37" cy="20" r="1"/><circle cx="15" cy="26.5" r="1"/>
+      <circle cx="24" cy="25" r="1"/><circle cx="33" cy="26.5" r="1"/><circle cx="19.5" cy="32" r="1"/><circle cx="28.5" cy="32" r="1"/>
+    </g>
+  </symbol>
+
   <symbol id="note-generic" viewBox="0 0 48 48">
 	<rect x="19" y="4" width="10" height="7" rx="2" fill="currentColor" opacity=".7"/>
 	<rect x="21" y="11" width="6" height="4" fill="currentColor" opacity=".55"/>
