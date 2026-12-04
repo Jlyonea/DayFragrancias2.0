@@ -1621,7 +1621,8 @@ a.catalog-sync-button {
   margin: 0;
 }
 
-.catalog-admin-undo {
+.catalog-admin-undo,
+.catalog-admin-download {
   margin-top: 1rem;
 }
 

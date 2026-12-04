@@ -63,6 +63,7 @@ Current published version; before the first publication, the bundled sample cata
 | Method | Path | Body | Response |
 |---|---|---|---|
 | GET | `/catalog-admin/status` | – | `200 CatalogStatus` |
+| GET | `/catalog-admin/spreadsheet` | – | `200` .xlsx file (`Content-Disposition: attachment; filename="catalogo-dayfragrancias-AAAA-MM-DD.xlsx"`) |
 | POST | `/catalog-admin/preview` | `multipart/form-data`, field `spreadsheet` (.xlsx or .csv, max 10 MB) | `200 CatalogPreview` / `400 { error, warnings: string[] }` |
 | POST | `/catalog-admin/publish` | `{ draftId: string }` | `200 { message }` / `400 { error }` |
 | POST | `/catalog-admin/undo` | – | `200 { message }` / `400 { error }` |
@@ -70,6 +71,13 @@ Current published version; before the first publication, the bundled sample cata
 | POST | `/catalog-admin/photos` | `multipart/form-data`, field `photo` (one file, jpg/jpeg/png/webp, max 5 MB) | `200 { message, name }` / `400 { error }` |
 | POST | `/catalog-admin/photos/links` | `{ links: PhotoLinkInput[] }` | `200 { message, warnings: string[] }` / `400 { error }` |
 | POST | `/catalog-admin/photos/delete` | `{ name: string }` | `200 { message }` / `400 { error }` |
+
+`/catalog-admin/spreadsheet` writes the catalog on the site (the sample catalog before the first publication) into the template
+`docs/catalogo/planilha-modelo-catalogo.xlsx`, embedded in `_shared/catalog-template.ts`: tabs Perfumes and Tamanhos with the
+current data, lists, validations and instructions kept, so the file can be edited and uploaded again. Inactive perfumes are not
+stored when a spreadsheet is published, so they are not in the file. After changing the template, regenerate the embedded copy with
+`deno run --allow-read --allow-write supabase/scripts/embed-catalog-template.ts` (a test fails while they differ). CORS exposes
+`Content-Disposition` so the page can read the file name.
 
 ```ts
 interface CatalogStatus {

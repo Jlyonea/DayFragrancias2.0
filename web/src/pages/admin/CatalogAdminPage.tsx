@@ -4,12 +4,21 @@ import { ApiError, api } from '../../api/client';
 import type { CatalogStatus } from '../../api/types';
 import { AdminTabs, errorMessage, FlashMessage, readFlash, WarningsList, type AdminFlash } from '../../components/admin/AdminTabs';
 import { savePreview } from '../../components/admin/previewStorage';
+import { saveFile } from '../../components/admin/saveFile';
 import { formatDateTime } from '../../domain/format';
 import { sellerTitle, useBodyClasses, useDocumentTitle } from '../../hooks/usePage';
 
 export const SPREADSHEET_ACCEPT = '.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
-function StatusBlock({ status, onUndo, undoing }: { status: CatalogStatus; onUndo: () => void; undoing: boolean }) {
+interface StatusBlockProps {
+  status: CatalogStatus;
+  onUndo: () => void;
+  undoing: boolean;
+  onDownload: () => void;
+  downloading: boolean;
+}
+
+function StatusBlock({ status, onUndo, undoing, onDownload, downloading }: StatusBlockProps) {
   return (
 	<div className="catalog-sync">
 	  <h2 className="catalog-sync-title">O que está no site</h2>
@@ -35,6 +44,12 @@ function StatusBlock({ status, onUndo, undoing }: { status: CatalogStatus; onUnd
 		)}
 		&middot; armazenamento: {status.storeName}
 	  </p>
+
+	  <div className="catalog-admin-download">
+		<button type="button" className="catalog-admin-secondary" disabled={downloading} onClick={onDownload}>
+		  {downloading ? 'Gerando a planilha...' : 'Baixar planilha atual (.xlsx)'}
+		</button>
+	  </div>
 
 	  {status.hasPrevious && (
 		<form
@@ -69,6 +84,7 @@ export function CatalogAdminPage() {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [uploadWarnings, setUploadWarnings] = useState<string[]>([]);
   const [undoing, setUndoing] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   useDocumentTitle(sellerTitle('Catálogo'), true);
   useBodyClasses('theme-home');
@@ -114,6 +130,18 @@ export function CatalogAdminPage() {
 	}
   };
 
+  const onDownload = async () => {
+    setDownloading(true);
+    try {
+      const file = await api.downloadSpreadsheet();
+      saveFile(file.blob, file.fileName);
+    } catch (error: unknown) {
+      setFlash({ message: errorMessage(error), isError: true });
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   const onPreview = async (event: FormEvent<HTMLFormElement>) => {
 	event.preventDefault();
 	if (!file || uploading) {
@@ -142,7 +170,13 @@ export function CatalogAdminPage() {
 	  {storeError && <p className="catalog-sync-state is-error">{storeError}</p>}
 
 	  {status ? (
-		<StatusBlock status={status} onUndo={onUndo} undoing={undoing} />
+		<StatusBlock
+		  status={status}
+		  onUndo={onUndo}
+		  undoing={undoing}
+		  onDownload={onDownload}
+		  downloading={downloading}
+		/>
 	  ) : (
 		!storeError && (
 		  <div className="catalog-sync">
@@ -155,7 +189,9 @@ export function CatalogAdminPage() {
 	  <div className="catalog-sync">
 		<h2 className="catalog-sync-title">Atualizar com a planilha</h2>
 		<ol className="catalog-admin-steps">
-		  <li>Edite a planilha no Excel e salve (.xlsx).</li>
+		  <li>
+			Baixe a planilha atual (botão <strong>Baixar planilha atual</strong> acima), edite no Excel e salve (.xlsx).
+		  </li>
 		  <li>
 			Escolha o arquivo abaixo e clique em <strong>Ver prévia</strong>. Nada muda no site ainda.
 		  </li>

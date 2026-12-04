@@ -10,6 +10,7 @@ Deno.test("corsHeaders allows any origin when none is configured", () => {
   assert.equal(headers["Access-Control-Allow-Origin"], "*");
   assert.equal(headers["Vary"], undefined);
   assert.match(headers["Access-Control-Allow-Headers"], /authorization/);
+  assert.equal(headers["Access-Control-Expose-Headers"], "content-disposition");
 });
 
 Deno.test("corsHeaders echoes only configured origins", () => {

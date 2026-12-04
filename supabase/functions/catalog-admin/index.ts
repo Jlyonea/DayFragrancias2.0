@@ -1,10 +1,12 @@
 /**
- * Seller area of the catalog (port of CatalogAdminController.cs): status, spreadsheet preview/publish/undo and the product photos.
+ * Seller area of the catalog (port of CatalogAdminController.cs): status, spreadsheet download/preview/publish/undo and the product
+ * photos.
  * Every call needs the seller token from seller-auth.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { readBearerToken, verifySellerToken } from "../_shared/auth.ts";
 import { loadPhotoLibrary, loadShownCatalog } from "../_shared/catalog.ts";
+import { corsHeaders } from "../_shared/cors.ts";
 import { check, getDb } from "../_shared/db.ts";
 import { HttpError, json, readJsonBody, requireEnv, requireMethod, serve } from "../_shared/http.ts";
 import { MAX_IMAGE_BYTES, validateImage } from "../_shared/image-validator.ts";
@@ -25,6 +27,7 @@ import {
 import type { PerfumeRecord, PhotoLink, PhotoSlot } from "../_shared/records.ts";
 import { deletePhoto, getBucket, putPhoto } from "../_shared/s3.ts";
 import { decodeCsv, readCatalogCsv, readCatalogXlsx } from "../_shared/spreadsheet-reader.ts";
+import { spreadsheetFileName, writeCatalogXlsx, XLSX_CONTENT_TYPE } from "../_shared/spreadsheet-writer.ts";
 
 const MAX_SPREADSHEET_BYTES = 10 * 1024 * 1024;
 // Room for the multipart boundaries and headers around the file.
@@ -39,6 +42,11 @@ serve(async (request) => {
   if (path.endsWith("/status")) {
 	requireMethod(request, "GET");
 	return json(request, 200, await getStatus(db));
+  }
+
+  if (path.endsWith("/spreadsheet")) {
+	requireMethod(request, "GET");
+	return await downloadSpreadsheet(request, db);
   }
 
   if (path.endsWith("/preview")) {
@@ -98,6 +106,21 @@ async function getStatus(db: SupabaseClient) {
 	photoCount: photos.count,
 	missingPhotoCount: getPhotoUsage(shown.records, photos).missing.length,
   };
+}
+
+/** The catalog on the site as an .xlsx file in the template layout, ready to edit and upload again. */
+async function downloadSpreadsheet(request: Request, db: SupabaseClient): Promise<Response> {
+  const shown = await loadShownCatalog(db);
+  const fileName = spreadsheetFileName();
+  return new Response(writeCatalogXlsx(validRecords(shown.records)), {
+	status: 200,
+	headers: {
+	  ...corsHeaders(request),
+	  "Content-Type": XLSX_CONTENT_TYPE,
+	  "Content-Disposition": `attachment; filename="${fileName}"`,
+	  "Cache-Control": "no-store",
+	},
+  });
 }
 
 async function preview(request: Request, db: SupabaseClient): Promise<Response> {

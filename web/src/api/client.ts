@@ -68,16 +68,26 @@ interface RequestOptions {
   form?: FormData;
   seller?: boolean;
   signal?: AbortSignal;
+  accept?: string;
 }
 
-async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+export interface DownloadedFile {
+  blob: Blob;
+  fileName: string;
+}
+
+const XLSX_CONTENT_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+export const DEFAULT_SPREADSHEET_NAME = 'catalogo-dayfragrancias.xlsx';
+
+/** Sends the call and throws ApiError on network and HTTP errors; the caller reads the successful body. */
+async function send(path: string, options: RequestOptions = {}): Promise<Response> {
   const baseUrl = functionsBaseUrl();
   if (baseUrl === null) {
 	console.error('VITE_FUNCTIONS_URL is missing or is not an absolute URL; it is read at build time.');
 	throw new ApiError(MISSING_CONFIG_MESSAGE, 0);
   }
 
-  const headers = new Headers({ Accept: 'application/json' });
+  const headers = new Headers({ Accept: options.accept ?? 'application/json' });
   const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
   if (anonKey) {
 	headers.set('apikey', anonKey);
@@ -118,17 +128,8 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 	throw new ApiError(GENERIC_ERROR_MESSAGE, 0);
   }
 
-  let payload: unknown = null;
-  const text = await response.text();
-  if (text) {
-	try {
-	  payload = JSON.parse(text);
-	} catch {
-	  payload = null;
-	}
-  }
-
   if (!response.ok) {
+	const payload = parseJson(await response.text());
 	if (response.status === 401 && options.seller) {
 	  clearToken();
 	  unauthorizedHandler();
@@ -138,13 +139,63 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 	throw new ApiError(message, response.status, readWarnings(payload));
   }
 
+  return response;
+}
+
+function parseJson(text: string): unknown {
+  if (!text) {
+	return null;
+  }
+
+  try {
+	return JSON.parse(text);
+  } catch {
+	return null;
+  }
+}
+
+async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const response = await send(path, options);
+  const payload = parseJson(await response.text());
+
   // Every endpoint answers a JSON object; anything else (e.g. an HTML page) means the URL points to the wrong place.
   if (payload === null || typeof payload !== 'object') {
-	console.error(`Unexpected non-JSON response from ${baseUrl}${path}.`);
+	console.error(`Unexpected non-JSON response from ${functionsBaseUrl()}${path}.`);
 	throw new ApiError(GENERIC_ERROR_MESSAGE, response.status);
   }
 
   return payload as T;
+}
+
+/** File name from a Content-Disposition header (plain or RFC 5987 form), or the fallback when it is missing. */
+export function readFileName(contentDisposition: string | null, fallback: string): string {
+  const header = contentDisposition ?? '';
+  const encoded = /filename\*\s*=\s*UTF-8''([^;]+)/i.exec(header);
+  if (encoded) {
+	try {
+	  return decodeURIComponent(encoded[1].trim());
+	} catch {
+	  // Falls back to the plain file name below.
+	}
+  }
+
+  const plain = /filename\s*=\s*"?([^";]+)"?/i.exec(header);
+  const name = plain?.[1].trim() ?? '';
+  return name.length > 0 ? name : fallback;
+}
+
+async function downloadSpreadsheet(): Promise<DownloadedFile> {
+  const path = '/catalog-admin/spreadsheet';
+  const response = await send(path, { seller: true, accept: `${XLSX_CONTENT_TYPE}, application/json` });
+  if (!(response.headers.get('Content-Type') ?? '').includes('spreadsheetml')) {
+	console.error(`Unexpected non-spreadsheet response from ${functionsBaseUrl()}${path}.`);
+	throw new ApiError(GENERIC_ERROR_MESSAGE, response.status);
+  }
+
+  return {
+	blob: await response.blob(),
+	fileName: readFileName(response.headers.get('Content-Disposition'), DEFAULT_SPREADSHEET_NAME),
+  };
 }
 
 export const api = {
@@ -155,6 +206,8 @@ export const api = {
 
   getStatus: (signal?: AbortSignal) =>
 	request<CatalogStatus>('/catalog-admin/status', { seller: true, signal }),
+
+  downloadSpreadsheet,
 
   previewCatalog: (spreadsheet: File) => {
 	const form = new FormData();

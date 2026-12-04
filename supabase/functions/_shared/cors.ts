@@ -2,11 +2,14 @@
 
 const ALLOWED_HEADERS = "authorization, content-type, x-client-info, apikey";
 const ALLOWED_METHODS = "GET, POST, OPTIONS";
+// Lets the page read the file name of the spreadsheet download.
+const EXPOSED_HEADERS = "content-disposition";
 
 export function corsHeaders(request: Request, allowedOrigins = Deno.env.get("ALLOWED_ORIGINS") ?? ""): Record<string, string> {
   const headers: Record<string, string> = {
 	"Access-Control-Allow-Headers": ALLOWED_HEADERS,
 	"Access-Control-Allow-Methods": ALLOWED_METHODS,
+	"Access-Control-Expose-Headers": EXPOSED_HEADERS,
 	"Access-Control-Max-Age": "86400",
   };
 
