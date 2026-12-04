@@ -6,6 +6,7 @@ import {
   formatMoney,
   NO_PREVIOUS_MESSAGE,
   PUBLISHED_MESSAGE,
+  REMOVED_BY_UNDO,
   RESTORED_MESSAGE,
 } from "./publisher.ts";
 import { perfumeRecord } from "./testing.ts";
@@ -49,6 +50,16 @@ Deno.test("compareCatalogs lists added, changed and removed perfumes", () => {
 	{ kind: "Removed", id: 3, name: "Três", details: ["Sai do site (removido da planilha ou marcado como inativo)."] },
   ]);
   assert.equal(countUnchanged(next, changes), 1);
+});
+
+Deno.test("compareCatalogs uses the given text for removed perfumes (undo preview)", () => {
+  const changes = compareCatalogs([perfumeRecord({ id: 7, name: "Novo" })], [perfumeRecord({ id: 1 })], REMOVED_BY_UNDO);
+  assert.deepEqual(changes.find((change) => change.kind === "Removed"), {
+    kind: "Removed",
+    id: 7,
+    name: "Novo",
+    details: ["Sai do site (não existia na versão anterior)."],
+  });
 });
 
 Deno.test("compareCatalogs describes every changed field", () => {

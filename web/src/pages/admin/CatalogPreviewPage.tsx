@@ -1,24 +1,15 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../../api/client';
-import type { CatalogChange, CatalogChangeKind, CatalogPreview } from '../../api/types';
+import type { CatalogPreview } from '../../api/types';
 import { AdminTabs, errorMessage, WarningsList, type AdminFlash } from '../../components/admin/AdminTabs';
+import { CatalogChanges, countOf, PUBLISH_TITLES } from '../../components/admin/CatalogChanges';
 import { clearPreview, isCatalogPreview, loadPreview } from '../../components/admin/previewStorage';
 import { sellerTitle, useBodyClasses, useDocumentTitle } from '../../hooks/usePage';
-
-const CHANGE_GROUPS: ReadonlyArray<{ kind: CatalogChangeKind; title: string; css: string }> = [
-  { kind: 'Added', title: 'Novos no site', css: 'is-added' },
-  { kind: 'Changed', title: 'Alterados', css: 'is-changed' },
-  { kind: 'Removed', title: 'Saem do site', css: 'is-removed' },
-];
 
 function readPreview(state: unknown): CatalogPreview | null {
   const fromState = state !== null && typeof state === 'object' ? (state as { preview?: unknown }).preview : undefined;
   return isCatalogPreview(fromState) ? fromState : loadPreview();
-}
-
-function countOf(changes: readonly CatalogChange[], kind: CatalogChangeKind): number {
-  return changes.filter((change) => change.kind === kind).length;
 }
 
 function PreviewContent({ preview }: { preview: CatalogPreview }) {
@@ -78,40 +69,7 @@ function PreviewContent({ preview }: { preview: CatalogPreview }) {
 		</div>
 	  </div>
 
-	  {changes.length === 0 && (
-		<div className="catalog-sync">
-		  <p className="catalog-sync-text">Nenhuma mudança em relação ao que está no site.</p>
-		</div>
-	  )}
-
-	  {CHANGE_GROUPS.map(({ kind, title, css }) => {
-		const group = changes.filter((change) => change.kind === kind);
-		if (group.length === 0) {
-		  return null;
-		}
-
-		return (
-		  <div className="catalog-sync" key={kind}>
-			<h3 className="catalog-sync-title">
-			  {title} ({group.length})
-			</h3>
-			<ul className="catalog-admin-changes">
-			  {group.map((change) => (
-				<li className={`catalog-admin-change ${css}`} key={`${change.kind}-${change.id}`}>
-				  <span className="catalog-admin-change-name">
-					#{change.id} {change.name}
-				  </span>
-				  <ul>
-					{change.details.map((detail, index) => (
-					  <li key={index}>{detail}</li>
-					))}
-				  </ul>
-				</li>
-			  ))}
-			</ul>
-		  </div>
-		);
-	  })}
+	  <CatalogChanges changes={changes} titles={PUBLISH_TITLES} />
 	</>
   );
 }

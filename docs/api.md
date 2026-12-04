@@ -66,7 +66,8 @@ Current published version; before the first publication, the bundled sample cata
 | GET | `/catalog-admin/spreadsheet` | – | `200` .xlsx file (`Content-Disposition: attachment; filename="catalogo-dayfragrancias-AAAA-MM-DD.xlsx"`) |
 | POST | `/catalog-admin/preview` | `multipart/form-data`, field `spreadsheet` (.xlsx or .csv, max 10 MB) | `200 CatalogPreview` / `400 { error, warnings: string[] }` |
 | POST | `/catalog-admin/publish` | `{ draftId: string }` | `200 { message }` / `400 { error }` |
-| POST | `/catalog-admin/undo` | – | `200 { message }` / `400 { error }` |
+| GET | `/catalog-admin/undo` | – | `200 UndoPreview` / `400 { error }` (no previous version) |
+| POST | `/catalog-admin/undo` | `{ currentVersionId?: number }` (from `UndoPreview`) | `200 { message }` / `400 { error }` / `409 { error }` (catalog changed after the preview) |
 | GET | `/catalog-admin/photos` | – | `200 CatalogPhotos` |
 | POST | `/catalog-admin/photos` | `multipart/form-data`, field `photo` (one file, jpg/jpeg/png/webp, max 5 MB) | `200 { message, name }` / `400 { error }` |
 | POST | `/catalog-admin/photos/links` | `{ links: PhotoLinkInput[] }` | `200 { message, warnings: string[] }` / `400 { error }` |
@@ -99,6 +100,19 @@ interface CatalogPreview {
   isFirstPublication: boolean;
   changes: CatalogChange[];
   warnings: string[];
+}
+
+// Undo: the previous version (the one that comes back) compared with the current one. Removed perfumes are the ones the
+// previous version did not have.
+interface UndoPreview {
+  currentVersionId: number;
+  currentPublishedAt: string;
+  currentFileName: string | null;
+  previousPublishedAt: string;
+  previousFileName: string | null;
+  perfumeCount: number;               // perfumes of the previous version
+  unchangedCount: number;
+  changes: CatalogChange[];
 }
 
 interface CatalogPhotoItem {

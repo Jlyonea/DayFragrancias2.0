@@ -5,7 +5,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { readBearerToken, verifySellerToken } from "../_shared/auth.ts";
-import { loadPhotoLibrary, loadShownCatalog } from "../_shared/catalog.ts";
+import { loadCatalogState, loadPhotoLibrary, loadShownCatalog, loadVersionRecords } from "../_shared/catalog.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { check, getDb } from "../_shared/db.ts";
 import { HttpError, json, readJsonBody, requireEnv, requireMethod, serve } from "../_shared/http.ts";
@@ -22,7 +22,9 @@ import {
   DRAFT_EXPIRED_MESSAGE,
   NO_PREVIOUS_MESSAGE,
   PUBLISHED_MESSAGE,
+  REMOVED_BY_UNDO,
   RESTORED_MESSAGE,
+  UNDO_OUTDATED_MESSAGE,
 } from "../_shared/publisher.ts";
 import type { PerfumeRecord, PhotoLink, PhotoSlot } from "../_shared/records.ts";
 import { deletePhoto, getBucket, putPhoto } from "../_shared/s3.ts";
@@ -60,8 +62,12 @@ serve(async (request) => {
   }
 
   if (path.endsWith("/undo")) {
+	if (request.method === "GET") {
+	  return json(request, 200, await previewUndo(db));
+	}
+
 	requireMethod(request, "POST");
-	return json(request, 200, { message: await undo(db) });
+	return json(request, 200, { message: await undo(request, db) });
   }
 
   if (path.endsWith("/photos/links")) {
@@ -199,7 +205,40 @@ async function publish(request: Request, db: SupabaseClient): Promise<string> {
   return PUBLISHED_MESSAGE(Number(data));
 }
 
-async function undo(db: SupabaseClient): Promise<string> {
+/** What the site would show after undo: the previous version compared with the current one. */
+async function previewUndo(db: SupabaseClient) {
+  const state = await loadCatalogState(db);
+  if (state.current === null || state.previous === null) {
+    throw new HttpError(400, NO_PREVIOUS_MESSAGE);
+  }
+
+  const [current, previous] = await Promise.all([
+    loadVersionRecords(db, state.current.id),
+    loadVersionRecords(db, state.previous.id),
+  ]);
+  const changes = compareCatalogs(current, previous, REMOVED_BY_UNDO);
+  return {
+    currentVersionId: state.current.id,
+    currentPublishedAt: state.current.publishedAt,
+    currentFileName: state.current.sourceFileName,
+    previousPublishedAt: state.previous.publishedAt,
+    previousFileName: state.previous.sourceFileName,
+    perfumeCount: validRecords(previous).length,
+    unchangedCount: countUnchanged(previous, changes),
+    changes,
+  };
+}
+
+/** With currentVersionId (from the undo preview), refuses to undo when another publication happened after the preview. */
+async function undo(request: Request, db: SupabaseClient): Promise<string> {
+  const body = await readJsonBody(request);
+  if (body.currentVersionId !== undefined) {
+    const state = await loadCatalogState(db);
+    if (state.current?.id !== Number(body.currentVersionId)) {
+      throw new HttpError(409, UNDO_OUTDATED_MESSAGE);
+    }
+  }
+
   const { data, error } = await db.rpc("undo_catalog");
   if (error) {
 	if (error.code === "DF003") {

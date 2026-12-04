@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ApiError, api } from '../../api/client';
-import type { CatalogStatus } from '../../api/types';
+import type { CatalogStatus, UndoPreview } from '../../api/types';
 import { AdminTabs, errorMessage, FlashMessage, readFlash, WarningsList, type AdminFlash } from '../../components/admin/AdminTabs';
+import { CatalogChanges, countOf, UNDO_TITLES } from '../../components/admin/CatalogChanges';
 import { savePreview } from '../../components/admin/previewStorage';
 import { saveFile } from '../../components/admin/saveFile';
 import { formatDateTime } from '../../domain/format';
@@ -13,12 +14,13 @@ export const SPREADSHEET_ACCEPT = '.xlsx,application/vnd.openxmlformats-officedo
 interface StatusBlockProps {
   status: CatalogStatus;
   onUndo: () => void;
-  undoing: boolean;
+  loadingUndo: boolean;
+  undoOpen: boolean;
   onDownload: () => void;
   downloading: boolean;
 }
 
-function StatusBlock({ status, onUndo, undoing, onDownload, downloading }: StatusBlockProps) {
+function StatusBlock({ status, onUndo, loadingUndo, undoOpen, onDownload, downloading }: StatusBlockProps) {
   return (
 	<div className="catalog-sync">
 	  <h2 className="catalog-sync-title">O que está no site</h2>
@@ -51,23 +53,69 @@ function StatusBlock({ status, onUndo, undoing, onDownload, downloading }: Statu
 		</button>
 	  </div>
 
-	  {status.hasPrevious && (
-		<form
-		  method="post"
-		  className="catalog-admin-undo"
-		  onSubmit={(event) => {
-			event.preventDefault();
-			if (window.confirm('Voltar o site para a versão anterior do catálogo?')) {
-			  onUndo();
-			}
-		  }}
-		>
-		  <button type="submit" className="catalog-admin-secondary" disabled={undoing}>
-			Desfazer última publicação
-			{status.previousPublishedAt ? ` (volta para a versão de ${formatDateTime(status.previousPublishedAt)})` : ''}
+	  {status.hasPrevious && !undoOpen && (
+		<div className="catalog-admin-undo">
+		  <button type="button" className="catalog-admin-secondary" disabled={loadingUndo} onClick={onUndo}>
+			{loadingUndo
+			  ? 'Carregando as mudanças...'
+			  : `Desfazer última publicação${
+				  status.previousPublishedAt ? ` (volta para a versão de ${formatDateTime(status.previousPublishedAt)})` : ''
+				}`}
 		  </button>
-		</form>
+		</div>
 	  )}
+	</div>
+  );
+}
+
+interface UndoBlockProps {
+  preview: UndoPreview;
+  undoing: boolean;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+/** Undo confirmation: what changes on the site when the previous version comes back. */
+function UndoBlock({ preview, undoing, onConfirm, onCancel }: UndoBlockProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+	ref.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  const { changes } = preview;
+  return (
+	<div className="catalog-admin-undo-preview" ref={ref}>
+	  <div className="catalog-sync">
+		<h2 className="catalog-sync-title">Desfazer última publicação</h2>
+		<p className="catalog-sync-text">
+		  O site volta para a versão{' '}
+		  {preview.previousFileName && (
+			<>
+			  da planilha <strong>{preview.previousFileName}</strong>{' '}
+			</>
+		  )}
+		  publicada em {formatDateTime(preview.previousPublishedAt)}, no lugar de{' '}
+		  {preview.currentFileName ? <strong>{preview.currentFileName}</strong> : 'a versão atual'} (publicada em{' '}
+		  {formatDateTime(preview.currentPublishedAt)}).
+		</p>
+		<p className="catalog-sync-text">
+		  {preview.perfumeCount} perfumes ficarão no site &middot; {countOf(changes, 'Added')} volta(m) &middot;{' '}
+		  {countOf(changes, 'Changed')} alterado(s) &middot; {countOf(changes, 'Removed')} sai(em) do site &middot;{' '}
+		  {preview.unchangedCount} sem mudança
+		</p>
+		<p className="catalog-sync-text">Você pode refazer depois: desfazer de novo volta para a versão atual.</p>
+
+		<div className="catalog-admin-actions">
+		  <button type="button" className="catalog-sync-button" disabled={undoing} onClick={onConfirm}>
+			{undoing ? 'Desfazendo...' : 'Confirmar e desfazer'}
+		  </button>
+		  <button type="button" className="catalog-admin-secondary" disabled={undoing} onClick={onCancel}>
+			Cancelar
+		  </button>
+		</div>
+	  </div>
+
+	  <CatalogChanges changes={changes} titles={UNDO_TITLES} />
 	</div>
   );
 }
@@ -84,6 +132,8 @@ export function CatalogAdminPage() {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [uploadWarnings, setUploadWarnings] = useState<string[]>([]);
   const [undoing, setUndoing] = useState(false);
+  const [loadingUndo, setLoadingUndo] = useState(false);
+  const [undoPreview, setUndoPreview] = useState<UndoPreview | null>(null);
   const [downloading, setDownloading] = useState(false);
 
   useDocumentTitle(sellerTitle('Catálogo'), true);
@@ -118,28 +168,46 @@ export function CatalogAdminPage() {
   }, [hasStateFlash, location.pathname, navigate]);
 
   const onUndo = async () => {
+	setLoadingUndo(true);
+	try {
+	  setUndoPreview(await api.getUndoPreview());
+	  setFlash(null);
+	} catch (error: unknown) {
+	  setFlash({ message: errorMessage(error), isError: true });
+	  loadStatus();
+	} finally {
+	  setLoadingUndo(false);
+	}
+  };
+
+  const onConfirmUndo = async () => {
+	if (!undoPreview) {
+	  return;
+	}
+
 	setUndoing(true);
 	try {
-	  const result = await api.undoCatalog();
+	  const result = await api.undoCatalog(undoPreview.currentVersionId);
 	  setFlash({ message: result.message, isError: false });
 	} catch (error: unknown) {
 	  setFlash({ message: errorMessage(error), isError: true });
 	} finally {
 	  setUndoing(false);
+	  setUndoPreview(null);
 	  loadStatus();
 	}
   };
 
   const onDownload = async () => {
-    setDownloading(true);
-    try {
-      const file = await api.downloadSpreadsheet();
-      saveFile(file.blob, file.fileName);
-    } catch (error: unknown) {
-      setFlash({ message: errorMessage(error), isError: true });
-    } finally {
-      setDownloading(false);
-    }
+	setDownloading(true);
+	try {
+	  const file = await api.downloadSpreadsheet();
+	  saveFile(file.blob, file.fileName);
+	} catch (error: unknown) {
+	  setFlash({ message: errorMessage(error), isError: true });
+	} finally {
+	  setDownloading(false);
+	}
   };
 
   const onPreview = async (event: FormEvent<HTMLFormElement>) => {
@@ -173,7 +241,8 @@ export function CatalogAdminPage() {
 		<StatusBlock
 		  status={status}
 		  onUndo={onUndo}
-		  undoing={undoing}
+		  loadingUndo={loadingUndo}
+		  undoOpen={undoPreview !== null}
 		  onDownload={onDownload}
 		  downloading={downloading}
 		/>
@@ -186,38 +255,49 @@ export function CatalogAdminPage() {
 		)
 	  )}
 
-	  <div className="catalog-sync">
-		<h2 className="catalog-sync-title">Atualizar com a planilha</h2>
-		<ol className="catalog-admin-steps">
-		  <li>
-			Baixe a planilha atual (botão <strong>Baixar planilha atual</strong> acima), edite no Excel e salve (.xlsx).
-		  </li>
-		  <li>
-			Escolha o arquivo abaixo e clique em <strong>Ver prévia</strong>. Nada muda no site ainda.
-		  </li>
-		  <li>
-			Confira as mudanças e clique em <strong>Publicar</strong>.
-		  </li>
-		</ol>
+	  {undoPreview && (
+		<UndoBlock
+		  preview={undoPreview}
+		  undoing={undoing}
+		  onConfirm={onConfirmUndo}
+		  onCancel={() => setUndoPreview(null)}
+		/>
+	  )}
 
-		{uploadError && <p className="catalog-sync-state is-error">{uploadError}</p>}
-		<WarningsList summary={`${uploadWarnings.length} aviso(s) na planilha`} warnings={uploadWarnings} />
+	  {!undoPreview && (
+		<div className="catalog-sync">
+		  <h2 className="catalog-sync-title">Atualizar com a planilha</h2>
+		  <ol className="catalog-admin-steps">
+			<li>
+			  Baixe a planilha atual (botão <strong>Baixar planilha atual</strong> acima), edite no Excel e salve (.xlsx).
+			</li>
+			<li>
+			  Escolha o arquivo abaixo e clique em <strong>Ver prévia</strong>. Nada muda no site ainda.
+			</li>
+			<li>
+			  Confira as mudanças e clique em <strong>Publicar</strong>.
+			</li>
+		  </ol>
 
-		<form method="post" encType="multipart/form-data" className="catalog-admin-upload" onSubmit={onPreview}>
-		  <input
-			type="file"
-			name="spreadsheet"
-			accept={SPREADSHEET_ACCEPT}
-			required
-			className="catalog-admin-file"
-			disabled={uploading}
-			onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-		  />
-		  <button type="submit" className="catalog-sync-button" disabled={uploading}>
-			{uploading ? 'Lendo a planilha...' : 'Ver prévia'}
-		  </button>
-		</form>
-	  </div>
+		  {uploadError && <p className="catalog-sync-state is-error">{uploadError}</p>}
+		  <WarningsList summary={`${uploadWarnings.length} aviso(s) na planilha`} warnings={uploadWarnings} />
+
+		  <form method="post" encType="multipart/form-data" className="catalog-admin-upload" onSubmit={onPreview}>
+			<input
+			  type="file"
+			  name="spreadsheet"
+			  accept={SPREADSHEET_ACCEPT}
+			  required
+			  className="catalog-admin-file"
+			  disabled={uploading}
+			  onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+			/>
+			<button type="submit" className="catalog-sync-button" disabled={uploading}>
+			  {uploading ? 'Lendo a planilha...' : 'Ver prévia'}
+			</button>
+		  </form>
+		</div>
+	  )}
 	</section>
   );
 }

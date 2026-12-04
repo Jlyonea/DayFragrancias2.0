@@ -10,6 +10,7 @@ import type {
   PhotoLinksResponse,
   PhotoUploadResponse,
   SellerAuthResponse,
+  UndoPreview,
 } from './types';
 
 export class ApiError extends Error {
@@ -218,7 +219,16 @@ export const api = {
   publishCatalog: (draftId: string) =>
 	request<MessageResponse>('/catalog-admin/publish', { method: 'POST', json: { draftId }, seller: true }),
 
-  undoCatalog: () => request<MessageResponse>('/catalog-admin/undo', { method: 'POST', seller: true }),
+  getUndoPreview: (signal?: AbortSignal) =>
+    request<UndoPreview>('/catalog-admin/undo', { seller: true, signal }),
+
+  /** currentVersionId comes from the undo preview; the server refuses when the catalog changed after it. */
+  undoCatalog: (currentVersionId?: number) =>
+    request<MessageResponse>('/catalog-admin/undo', {
+      method: 'POST',
+      json: currentVersionId === undefined ? undefined : { currentVersionId },
+      seller: true,
+    }),
 
   getPhotos: (signal?: AbortSignal) =>
 	request<CatalogPhotos>('/catalog-admin/photos', { seller: true, signal }),

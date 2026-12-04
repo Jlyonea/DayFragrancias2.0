@@ -1,4 +1,7 @@
-/** Compares the catalog the site shows with an uploaded spreadsheet (port of CatalogPublisher.Compare and its helpers). */
+/**
+ * Compares the catalog the site shows with an uploaded spreadsheet or with the previous version (port of CatalogPublisher.Compare and
+ * its helpers).
+ */
 import type { CatalogChange, Gender, PerfumeRecord, SizeRecord } from "./records.ts";
 
 export const PUBLISHED_MESSAGE = (count: number) => `Catálogo publicado com ${count} perfumes.`;
@@ -6,8 +9,15 @@ export const RESTORED_MESSAGE = (count: number) => `Versão anterior restaurada 
 export const DRAFT_EXPIRED_MESSAGE = "A prévia expirou ou já foi publicada. Envie a planilha novamente.";
 export const DRAFT_EMPTY_MESSAGE = "A prévia está vazia. Envie a planilha novamente.";
 export const NO_PREVIOUS_MESSAGE = "Não há versão anterior para restaurar.";
+export const UNDO_OUTDATED_MESSAGE = "O catálogo mudou desde a prévia. Confira as mudanças de novo antes de desfazer.";
+export const REMOVED_BY_SPREADSHEET = "Sai do site (removido da planilha ou marcado como inativo).";
+export const REMOVED_BY_UNDO = "Sai do site (não existia na versão anterior).";
 
-export function compareCatalogs(current: readonly PerfumeRecord[], next: readonly PerfumeRecord[]): CatalogChange[] {
+export function compareCatalogs(
+  current: readonly PerfumeRecord[],
+  next: readonly PerfumeRecord[],
+  removedDetail: string = REMOVED_BY_SPREADSHEET,
+): CatalogChange[] {
   const currentById = new Map<number, PerfumeRecord>();
   for (const record of current) {
 	if (!currentById.has(record.id)) {
@@ -37,7 +47,7 @@ export function compareCatalogs(current: readonly PerfumeRecord[], next: readonl
 		kind: "Removed",
 		id: record.id,
 		name: record.name,
-		details: ["Sai do site (removido da planilha ou marcado como inativo)."],
+		details: [removedDetail],
 	  });
 	}
   }

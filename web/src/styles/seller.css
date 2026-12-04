@@ -1626,6 +1626,10 @@ a.catalog-sync-button {
   margin-top: 1rem;
 }
 
+.catalog-admin-undo-preview {
+  scroll-margin-top: 1rem;
+}
+
 .catalog-admin-file {
   max-width: 100%;
   color: var(--sf-text);

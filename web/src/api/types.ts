@@ -81,6 +81,19 @@ export interface CatalogPreview {
   warnings: string[];
 }
 
+/** What undo would do: the previous version (the one that comes back) compared with the current one. */
+export interface UndoPreview {
+  currentVersionId: number;
+  currentPublishedAt: string;
+  currentFileName: string | null;
+  previousPublishedAt: string;
+  previousFileName: string | null;
+  /** Perfumes of the previous version. */
+  perfumeCount: number;
+  unchangedCount: number;
+  changes: CatalogChange[];
+}
+
 export interface CatalogPhotoItem {
   name: string;
   url: string;
